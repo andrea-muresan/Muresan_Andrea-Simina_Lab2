@@ -19,7 +19,12 @@ namespace Muresan_Andrea_Simina_Lab2.Models
         public Publisher? Publisher {  get; set; }
         public int? AuthorID { get; set; }
         public Author? Author { get; set; }
+        public ICollection<Borrowing>? Borrowings { get; set; }
         public ICollection<BookCategory>? BookCategories { get; set; }
+
+        [NotMapped]
+        public string TitleWithAuthor => $"{Title} by {Author?.FullName}";
+
 
     }
 }

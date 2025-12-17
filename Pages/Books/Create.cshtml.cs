@@ -10,7 +10,7 @@ using Muresan_Andrea_Simina_Lab2.Models;
 
 namespace Muresan_Andrea_Simina_Lab2.Pages.Books
 {
-    public class CreateModel : BookCategoriesPageModel
+    public class CreateModel : PageModel
     {
         private readonly Muresan_Andrea_Simina_Lab2.Data.Muresan_Andrea_Simina_Lab2Context _context;
 
@@ -30,37 +30,24 @@ namespace Muresan_Andrea_Simina_Lab2.Pages.Books
                      FullName = s.FirstName + " " + s.LastName
                  })
                 , "NewID", "FullName");
-
-            var book = new Book();
-            book.BookCategories = new List<BookCategory>();
-            PopulateAssignedCategoryData(_context, book);
-
             return Page();
         }
 
         [BindProperty]
         public Book Book { get; set; } = default!;
 
-        public async Task<IActionResult> OnPostAsync(string[] selectedCategories)
+        // For more information, see https://aka.ms/RazorPagesCRUD.
+        public async Task<IActionResult> OnPostAsync()
         {
-            var newBook = new Book();
-            if (selectedCategories != null)
+            if (!ModelState.IsValid)
             {
-                newBook.BookCategories = new List<BookCategory>();
-                foreach (var cat in selectedCategories)
-                {
-                    var catToAdd = new BookCategory
-                    {
-                        CategoryID = int.Parse(cat)
-                    };
-                    newBook.BookCategories.Add(catToAdd);
-                }
+                return Page();
             }
-            Book.BookCategories = newBook.BookCategories;
+
             _context.Book.Add(Book);
             await _context.SaveChangesAsync();
+
             return RedirectToPage("./Index");
         }
-
     }
 }
